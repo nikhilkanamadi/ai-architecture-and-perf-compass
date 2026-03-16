@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/venv/
+__pycache__/
+*.py[cod]
+.Python
+*.so
+
+# Build / output
+frontend/dist/
+dist-ssr
+*.local
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Markdown: ignore all except root README.md
+*.md
+!/README.md
+
+# Editor / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
