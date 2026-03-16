@@ -1,5 +1,5 @@
 # Build frontend and deploy to GitHub Pages (single-page app).
-# Enable in repo: Settings → Pages → Source: GitHub Actions.
+# Required: In repo Settings → Pages → Build and deployment → Source = "GitHub Actions".
 name: Deploy to GitHub Pages
 
 on:
@@ -30,14 +30,15 @@ jobs:
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
 
-      - name: Install and build
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build
         working-directory: frontend
         env:
-          # Project site: https://owner.github.io/REPO_NAME/
           VITE_BASE: /${{ github.event.repository.name }}/
-        run: |
-          npm ci
-          npm run build
+        run: npm run build
 
       - name: SPA fallback and .nojekyll
         working-directory: frontend/dist
@@ -45,7 +46,7 @@ jobs:
           cp index.html 404.html
           touch .nojekyll
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@3
         with:
           path: frontend/dist

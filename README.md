@@ -96,6 +96,12 @@ The frontend is set up for **GitHub Pages** as a single-page app.
 **Build for a custom base path (e.g. custom domain):**  
 `VITE_BASE=/ npm run build` in `frontend/` to use root as base.
 
+**If the site shows 404:**
+1. **Enable Pages:** Repo **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions** (not "Deploy from a branch"). Save.
+2. **Run the workflow:** Go to the **Actions** tab, open **Deploy to GitHub Pages**, click **Run workflow** → **Run workflow**. Wait for the run to finish (green check).
+3. **Wait a minute:** After the first successful deploy, the site can take 1–2 minutes to appear at `https://<owner>.github.io/<repo-name>/`.
+4. **Use the correct URL:** Include the trailing slash, e.g. `https://nikhilkanamadi.github.io/ai-architecture-and-perf-compass/`.
+
 ---
 
 ## Tech Stack
