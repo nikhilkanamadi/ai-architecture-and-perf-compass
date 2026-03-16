@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:docs": "VITE_BASE=/ai-architecture-and-perf-compass/ VITE_OUT_DIR=../docs tsc && VITE_BASE=/ai-architecture-and-perf-compass/ VITE_OUT_DIR=../docs vite build && cp ../docs/index.html ../docs/404.html && touch ../docs/.nojekyll",
     "preview": "vite preview"
   },
   "devDependencies": {

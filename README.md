@@ -76,31 +76,38 @@ Use the app at **http://localhost:5173**; it calls the API at **http://localhost
 
 ## GitHub Pages (single-page hosting)
 
-The frontend is set up for **GitHub Pages** as a single-page app.
+### Option A: `docs/` folder (recommended — no Actions needed)
 
-1. **Enable Pages**  
-   In your repo: **Settings → Pages → Build and deployment → Source**: choose **GitHub Actions**.
+The built site lives in the **`docs/`** folder. GitHub can serve it with **Deploy from a branch**, so you don’t need GitHub Actions.
 
-2. **Deploy**  
-   Push to `main` (or run the workflow manually). The **Deploy to GitHub Pages** workflow builds the frontend with the correct base path and deploys the `frontend/dist` artifact.
+1. **Build into `docs/`** (from repo root):
+   ```bash
+   cd frontend && npm run build:docs
+   ```
+   This builds the app with the correct base path and writes `index.html`, `404.html`, `.nojekyll`, and assets into **`docs/`**.
 
-3. **URL**  
-   The site will be at **`https://<owner>.github.io/<repo-name>/`** (e.g. `https://myorg.github.io/signal-stack-ai-architecture/`).
+2. **Commit and push** the `docs/` folder:
+   ```bash
+   git add docs/
+   git commit -m "Update docs for GitHub Pages"
+   git push origin main
+   ```
 
-4. **API when hosted on Pages**  
-   The UI expects a backend at `http://localhost:8000` by default. For the hosted site, either:
-   - Deploy the FastAPI backend elsewhere and build the frontend with that URL:  
-     `VITE_API_BASE_URL=https://your-api.example.com npm run build`, then deploy the built `dist/`, or  
-   - Use the static site for **Guide** and **Metrics Pack** only; **Scenario Intake**, **Simulation**, and **Compare** will fail until an API is configured.
+3. **Turn on Pages:** Repo **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Choose branch **main** and folder **/docs**. Save.
 
-**Build for a custom base path (e.g. custom domain):**  
-`VITE_BASE=/ npm run build` in `frontend/` to use root as base.
+4. **Open the site:**  
+   **https://&lt;owner&gt;.github.io/&lt;repo-name&gt;/**  
+   (e.g. **https://nikhilkanamadi.github.io/ai-architecture-and-perf-compass/**)
 
-**If the site shows 404:**
-1. **Enable Pages:** Repo **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions** (not "Deploy from a branch"). Save.
-2. **Run the workflow:** Go to the **Actions** tab, open **Deploy to GitHub Pages**, click **Run workflow** → **Run workflow**. Wait for the run to finish (green check).
-3. **Wait a minute:** After the first successful deploy, the site can take 1–2 minutes to appear at `https://<owner>.github.io/<repo-name>/`.
-4. **Use the correct URL:** Include the trailing slash, e.g. `https://nikhilkanamadi.github.io/ai-architecture-and-perf-compass/`.
+After that, any time you want to update the live site, run `npm run build:docs` in `frontend/`, then commit and push `docs/`.
+
+### Option B: GitHub Actions
+
+Alternatively, use the **Deploy to GitHub Pages** workflow: set **Source** to **GitHub Actions** in Settings → Pages. Each push to `main` (or a manual run) will build and deploy from `frontend/dist`.
+
+### API when hosted on Pages
+
+The UI expects a backend at `http://localhost:8000` by default. For the hosted site, either deploy the FastAPI backend elsewhere and set `VITE_API_BASE_URL` when building, or use the static site for **Guide** and **Metrics Pack** only (Scenario Intake, Simulation, and Compare need an API).
 
 ---
 
